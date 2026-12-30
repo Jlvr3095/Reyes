@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Los Reyes no se fían</title>
+<meta name="claude:search" content="Juego corto para el móvil con los tres Reyes Magos. Se superan tres pruebas de broma: un botón que huye, una pregunta con trampa y un cofre con tres candados. Escenas ilustradas a pantalla completa, un color por Rey. Gymkana, escape room o juego de pistas de Reyes.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0c3f4c">
+<meta property="og:title" content="Los Reyes no se fían">
+<meta property="og:description" content="Tienes tres pruebas por delante.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@500;700&display=swap">
+<style>
+:root{--ink:#fff6e3;--gold:#ffc93c;--dark:#2a1410;--bg:#0c3f4c;--bg2:#1c7074}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{color-scheme:light;margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;transition:background-color .5s;-webkit-tap-highlight-color:transparent}
+body[data-step=melchor]{--bg:#9c1f36;--bg2:#c23a45}
+body[data-step=gaspar]{--bg:#174a93;--bg2:#2b6fc0}
+body[data-step=baltasar]{--bg:#4e2560;--bg2:#77398a}
+body[data-step=final]{--bg:#ffc93c;--bg2:#ffdf80;--ink:#2a1410}
+h1,h2,button,.big{font-family:Caprasimo,Georgia,serif;font-weight:400}
+h1,h2{line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+section{min-height:100%;min-height:100dvh;display:none;flex-direction:column;align-items:center;text-align:center;overflow:hidden;position:relative;background:linear-gradient(var(--bg),var(--bg2))}
+section.on{display:flex;animation:in .45s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}
+button{font-size:21px;line-height:1.2;min-height:54px;padding:12px 26px;border:0;border-radius:16px;background:var(--gold);color:var(--dark);box-shadow:0 5px 0 #b87a0c;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #b87a0c}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+.king{display:block;width:min(66vw,34vh,290px);margin:auto auto 0;overflow:visible}
+.king.no .head{animation:no .5s}.king.si .head{animation:si .7s}
+.king .brow{transition:transform .2s;transform-box:fill-box;transform-origin:center}
+.king.no .bl{transform:rotate(16deg) translateY(3px)}.king.no .br{transform:rotate(-16deg) translateY(3px)}
+.king.si .brow{transform:translateY(-5px)}
+.king .eye{animation:blink 4.5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,95%,100%{transform:none}97%{transform:scaleY(.1)}}
+@keyframes no{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes si{30%,70%{transform:translateY(9px)}50%{transform:translateY(-3px)}}
+.panel{position:relative;z-index:1;width:100%;flex:1 0 auto;background:var(--bg);padding:20px max(20px,calc(50vw - 230px)) 28px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.say{position:relative;background:#fff6e3;color:var(--dark);border-radius:20px;padding:14px 20px;width:100%;min-height:82px;display:grid;place-items:center;font-size:19px;font-weight:700;line-height:1.3}
+.say::before{content:"";position:absolute;top:-13px;left:50%;margin-left:-13px;border:13px solid transparent;border-top:0;border-bottom-color:#fff6e3}
+.say.pop{animation:pop .3s}@keyframes pop{from{transform:scale(.9)}60%{transform:scale(1.04)}}
+.who{padding-top:18px;font-size:17px;font-weight:700}
+.panel h2{font-size:clamp(27px,7.6vw,36px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-step="intro">
+
+<style>
+#intro h1{font-size:clamp(38px,11vw,56px);max-width:11em}
+#intro .top{padding:clamp(28px,7vh,72px) 24px 0;display:grid;gap:14px;justify-items:center;position:relative;z-index:1}
+#intro .top p{max-width:22em;font-size:19px}
+#desert{flex:1;width:100%;min-height:270px;display:block}
+#intro .foot{background:#a94a26;width:100%;padding:4px 24px 34px;margin-top:-1px}
+.star{animation:tw 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tw{50%{transform:scale(1.16) rotate(8deg)}}
+.camel{animation:walk 1.5s ease-in-out infinite}.camel:nth-of-type(2n){animation-delay:-.6s}
+@keyframes walk{50%{transform:translateY(-3px)}}
+</style>
+<section id="intro" class="on">
+  <div class="top">
+    <h1>Los Reyes no se fían de ti</h1>
+    <p>Hay un regalo con tu nombre, Paloma. Pero antes tienes que superar tres pruebas, una por cada Rey.</p>
+  </div>
+  <svg id="desert" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Los tres Reyes Magos en camello siguiendo una estrella por el desierto">
+    <defs>
+      <g id="cam">
+        <g stroke="#3a1a16" stroke-linecap="round" fill="none"><path d="M38 60 34 78 37 100M48 62 50 80 46 100M78 62 75 80 79 100M86 58 91 78 88 100" stroke-width="6"/><path d="M90 52Q108 56 105 26" stroke-width="11"/><path d="M31 50Q22 58 25 72" stroke-width="3"/></g>
+        <path d="M29 54Q34 38 48 38Q54 20 64 20Q74 20 78 38Q94 40 95 54Q90 72 62 70Q34 72 29 54Z" fill="#3a1a16"/>
+        <path d="M98 26Q99 16 109 17L122 24Q125 30 118 31L104 32Z" fill="#3a1a16"/><path d="M101 19 98 11 105 16Z" fill="#3a1a16"/>
+      </g>
+    </defs>
+    <g fill="#fff6e3"><circle cx="40" cy="40" r="1.8"/><circle cx="92" cy="86" r="1.4"/><circle cx="150" cy="30" r="1.6"/><circle cx="214" cy="72" r="1.3"/><circle cx="256" cy="24" r="1.8"/><circle cx="372" cy="110" r="1.6"/><circle cx="66" cy="128" r="1.2"/><circle cx="180" cy="112" r="1.5"/></g>
+    <path d="M318 62 120 6 306 78Z" fill="#ffc93c" opacity=".28"/>
+    <path class="star" d="M318 34 325 60 351 68 325 76 318 102 311 76 285 68 311 60Z" fill="#ffc93c"/>
+    <path d="M0 190Q90 140 190 178T400 158V300H0Z" fill="#3f8c84"/>
+    <path d="M0 226Q110 176 230 214T400 198V300H0Z" fill="#e59a57"/>
+    <path d="M150 206Q190 200 230 214T400 198V300H260Q230 240 150 206Z" fill="#cf7a3f"/>
+    <g class="camel"><g transform="translate(28 132) scale(.86)"><use href="#cam"/><path d="M46 38Q50 4 62 2Q76 6 80 40Q62 48 46 38Z" fill="#c23a45"/><circle cx="63" cy="-6" r="8" fill="#f2c39a"/><path d="M55-3Q63 14 71-3Z" fill="#fff"/><path d="M54-10 53-22 59-16 63-24 67-16 73-22 72-10Z" fill="#ffc93c"/></g></g>
+    <g class="camel"><g transform="translate(142 142) scale(.92)"><use href="#cam"/><path d="M46 38Q50 4 62 2Q76 6 80 40Q62 48 46 38Z" fill="#2b6fc0"/><circle cx="63" cy="-6" r="8" fill="#f2c39a"/><path d="M55-3Q63 14 71-3Z" fill="#b4512a"/><path d="M54-10 53-22 59-16 63-24 67-16 73-22 72-10Z" fill="#ffc93c"/></g></g>
+    <g class="camel"><g transform="translate(262 130) scale(1)"><use href="#cam"/><path d="M46 38Q50 4 62 2Q76 6 80 40Q62 48 46 38Z" fill="#77398a"/><circle cx="63" cy="-6" r="8" fill="#7a4526"/><path d="M53-9Q51-22 63-23Q75-22 73-9Z" fill="#fff6e3"/><circle cx="63" cy="-14" r="3" fill="#ffc93c"/></g></g>
+    <path d="M0 262Q120 214 240 248T400 238V300H0Z" fill="#a94a26"/>
+  </svg>
+  <div class="foot"><button id="go">Empezar las pruebas</button></div>
+</section>
+
+<style>
+#arena{position:relative;width:100%;flex:1;min-height:210px}
+#yes,#nope{position:absolute;left:50%;top:50%;translate:-50% -50%}
+#yes{min-width:118px;transition:left .28s cubic-bezier(.3,1.5,.6,1),top .28s cubic-bezier(.3,1.5,.6,1);z-index:2}
+#yes svg{position:absolute;left:50%;top:100%;width:58px;margin-left:-29px;overflow:visible;opacity:0;pointer-events:none}
+#yes.run svg{opacity:1}#yes.run .l1{animation:leg .28s infinite alternate}#yes.run .l2{animation:leg .28s infinite alternate-reverse}
+.l1,.l2{transform-origin:50% 0;transform-box:fill-box}
+@keyframes leg{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+#yes.tired{animation:pop .4s}
+#nope{background:#fff6e3;box-shadow:0 5px 0 #c9a98c;font-size:18px}
+#m-next{align-self:center}
+</style>
+<section id="melchor">
+  <p class="who">Primera prueba: Melchor</p>
+  <div class="king" data-k="melchor"></div>
+  <div class="panel">
+    <div class="say" aria-live="polite"><p>Hola, Paloma. Solo tengo una pregunta y quiero la verdad.</p></div>
+    <h2>¿Te mereces el regalo?</h2>
+    <div id="arena">
+      <button id="yes" style="left:27%">Sí<svg viewBox="0 0 58 26" aria-hidden="true" fill="none" stroke="#2a1410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path class="l1" d="M18 2V20H9"/><path class="l2" d="M40 2V20H49"/></svg></button>
+      <button id="nope" style="left:75%">No</button>
+    </div>
+    <button id="m-next" hidden>Pasar a Gaspar</button>
+  </div>
+</section>
+
+<style>
+#gaspar .king{width:min(50vw,25vh,240px)}
+#opts{display:grid;gap:13px;width:100%}
+#opts button{background:#fff6e3;box-shadow:0 5px 0 #a9bcd8;width:100%;font-size:19px}
+#opts button:disabled{opacity:.5;text-decoration:line-through;box-shadow:none;color:var(--dark);cursor:default}
+#opts #all{background:var(--gold);box-shadow:0 5px 0 #b87a0c;font-size:25px;position:relative;overflow:hidden;animation:drop .7s cubic-bezier(.3,1.6,.5,1),glow 1.3s .7s infinite}
+#all::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(100deg,transparent,#fffc,transparent);animation:shine 1.6s infinite}
+@keyframes drop{from{transform:scale(0) rotate(-12deg)}}
+@keyframes glow{50%{outline:9px solid #ffc93c55}}
+@keyframes shine{from{transform:translateX(-120%)}to{transform:translateX(320%)}}
+</style>
+<section id="gaspar">
+  <p class="who">Segunda prueba: Gaspar</p>
+  <div class="king" data-k="gaspar"></div>
+  <div class="panel">
+    <div class="say" aria-live="polite"><p>Conmigo hay que pensar. Lee bien antes de contestar.</p></div>
+    <h2>¿Qué tiene Paloma que no tiene nadie más?</h2>
+    <div id="opts">
+      <button data-r="¿Pero en serio? Gaspar se está riendo todavía.">Unos músculos de acero</button>
+      <button data-r="Eso lo ha escrito JL, ¿verdad? No cuenta.">El mejor novio del mundo</button>
+      <button data-r="Ari dice que ella no es de nadie. Prueba otra vez.">A Ari</button>
+      <button id="all" hidden>Todas</button>
+    </div>
+    <button id="g-next" hidden>Pasar a Baltasar</button>
+  </div>
+</section>
+
+<style>
+#baltasar .king{width:min(50vw,25vh,220px)}
+#chest{width:min(44vw,180px);overflow:visible;margin:6px 0 0}
+.open#chest{margin-top:44px}
+#lid{transition:transform .6s cubic-bezier(.3,1.5,.6,1);transform-origin:14px 62px}
+#light{opacity:0;transition:opacity .5s}
+.open #lid{transform:translateY(-16px) rotate(-16deg)}.open #light{opacity:1}
+#locks{list-style:none;margin:0;padding:0;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#locks li{background:#371745;border-radius:14px;padding:10px 4px;font-size:15px;font-weight:700;display:grid;justify-items:center;gap:3px}
+#locks svg{width:28px;height:32px;overflow:visible}#locks .sh{transition:transform .3s;transform-origin:22px 14px}
+#locks li.ok{background:#1f9d57;color:#fff;animation:pop .35s}#locks li.ok .sh{transform:translateY(-3px) rotate(24deg)}
+#f{display:flex;gap:10px;width:100%}
+#word{flex:1;font:700 19px Figtree,system-ui,sans-serif;border:0;border-radius:16px;padding:0 16px;height:54px;background:#fff6e3;color:var(--dark)}
+#word::placeholder{color:#7d655c;font-weight:500}
+#f button{padding:12px 18px}
+#hint{background:none;box-shadow:none;color:var(--ink);font:700 17px Figtree,system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:6px 12px}
+</style>
+<section id="baltasar">
+  <p class="who">Última prueba: Baltasar</p>
+  <div class="king" data-k="baltasar"></div>
+  <div class="panel">
+    <div class="say" aria-live="polite"><p>Este cofre tiene tres candados. Cada uno se abre con un nombre.</p></div>
+    <h2>¿Cómo soléis llamar JL y tú a Ari?</h2>
+    <form id="f">
+      <input id="word" aria-label="Escribe un nombre" placeholder="Escribe un nombre" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" maxlength="30">
+      <button>Probar</button>
+    </form>
+    <ul id="locks" aria-label="Candados"></ul>
+    <button id="hint" hidden>Dame una pista</button>
+    <svg id="chest" viewBox="0 0 200 142" aria-hidden="true">
+      <path id="light" d="M30 66 0-20H200L170 66Z" fill="#ffc93c" opacity=".5"/>
+      <path d="M14 62H186V130Q186 138 178 138H22Q14 138 14 130Z" fill="#a5552a"/><path d="M120 62H186V130Q186 138 178 138H120Z" fill="#874020"/>
+      <path d="M14 96H186" stroke="#6b3018" stroke-width="3"/><path d="M34 62H50V138H34ZM150 62H166V138H150Z" fill="#ffc93c"/>
+      <g id="lid"><path d="M14 62V44Q14 14 48 14H152Q186 14 186 44V62Z" fill="#c26a35"/><path d="M120 14H152Q186 14 186 44V62H120Z" fill="#a5552a"/><path d="M34 62V17Q40 14 50 14V62ZM150 62V14Q160 14 166 17V62Z" fill="#ffc93c"/><path d="M12 56H188V66H12Z" fill="#ffc93c"/><path d="M84 52H116V74Q116 84 100 84Q84 84 84 74Z" fill="#ffe08a"/><path d="M100 62a5 5 0 0 1 3 9l2 7H95l2-7a5 5 0 0 1 3-9Z" fill="#2a1410"/></g>
+    </svg>
+  </div>
+</section>
+
+<style>
+#final{justify-content:center;gap:20px;padding:36px max(24px,calc(50vw - 250px))}
+#final h1{font-size:clamp(40px,12vw,60px)}
+#final p{font-size:20px}
+#book{width:min(82vw,380px);overflow:visible;margin:4px 0}
+#final .big{font-size:clamp(28px,8vw,38px);line-height:1.12;text-wrap:balance}
+#again{background:none;box-shadow:none;font:700 15px Figtree,system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+#conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+</style>
+<section id="final">
+  <h1>¡Felicidades, Paloma!</h1>
+  <p>Los Reyes tuvieron un problema logístico y tu regalo no llegaba a tiempo. Pero te han dejado algo para que lo elijas tú.</p>
+  <svg id="book" viewBox="0 0 320 190" role="img" aria-label="Un libro abierto por la página 12">
+    <ellipse cx="160" cy="178" rx="146" ry="9" fill="#d99a14"/>
+    <path d="M8 40Q86 18 160 44Q234 18 312 40V174Q234 152 160 176Q86 152 8 174Z" fill="#9c1f36"/>
+    <path d="M20 30Q92 8 160 36V166Q92 142 20 162Z" fill="#fffaf0"/><path d="M300 30Q228 8 160 36V166Q228 142 300 162Z" fill="#f3e4c8"/>
+    <path d="M160 36V166Q146 152 134 150V27Q148 30 160 36Z" fill="#e6d2ae"/>
+    <text x="77" y="112" text-anchor="middle" font-family="Caprasimo,Georgia,serif" font-size="62" fill="#2a1410">12</text>
+    <path class="star" d="M232 48 240 80 272 90 240 100 232 132 224 100 192 90 224 80Z" fill="#ffc93c"/>
+  </svg>
+  <p class="big">Abre el libro que te ha regalado JL por la página 12</p>
+  <button id="again">Jugar otra vez</button>
+</section>
+<canvas id="conf" aria-hidden="true"></canvas>
+
+<script>
+{
+const $=i=>document.getElementById(i), wait=ms=>new Promise(r=>setTimeout(r,ms));
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- Textos que puedes cambiar ---------- */
+const HUYE=['Uy, casi. Melchor no lo tiene tan claro.',
+ '¿Seguro? Gaspar dice que este año has comido mucho pan con Nocilla.',
+ 'Más rápido, Paloma, que los camellos van más deprisa.',
+ 'Ari dice que este año le has dado pocas chuches. Inténtalo otra vez.',
+ 'Vale, vale, me rindo. Los Reyes dicen que sí te lo mereces.'];
+const DICE_NO='¿Cómo que no? Melchor no acepta esa respuesta.';
+const CANDADOS=['Arpi','Arpinista','Artículo'];
+const PISTAS=['Empieza por lo fácil: el mote que más usáis.',
+ 'Pista: es alguien que toca un instrumento con muchas cuerdas.',
+ 'Pista: el, la, los, las… ¿Cómo se llamaba eso en clase de Lengua?'];
+const CASI=['arpi','aristoteles', 'artista'];            // motes reales que no abren candado
+const FALLOS=['Eso no lo ha dicho JL en su vida.','Baltasar lo ha buscado en su lista y no sale.','Nada, el candado ni se inmuta.'];
+
+/* ---------- Los tres Reyes ---------- */
+const crown=`<path d="M72 64 60 16 92 38 120 4 148 38 180 16 168 64Q120 50 72 64Z" fill="#ffc93c"/><path d="M120 4 148 38 180 16 168 64Q146 56 120 56Z" fill="#e59f1c"/>
+ <circle cx="60" cy="15" r="6" fill="#fff6e3"/><circle cx="120" cy="4" r="7" fill="#fff6e3"/><circle cx="180" cy="15" r="6" fill="#fff6e3"/>`;
+const K={
+ melchor:{skin:'#f4c8a2',shade:'#e0a67c',hair:'#fffaf0',hair2:'#e2d8c9',robe:'#ffc93c',robe2:'#e59f1c',hat:crown+'<circle cx="120" cy="42" r="8" fill="#9c1f36"/>',
+  beard:'M72 96Q58 178 120 214Q182 178 168 96Q160 126 142 122Q120 114 98 122Q80 126 72 96Z',b2:'M168 96Q182 178 120 214V117Q132 118 142 122Q160 126 168 96Z'},
+ gaspar:{skin:'#f6cba8',shade:'#e2a981',hair:'#c05a2b',hair2:'#9c4420',robe:'#fff6e3',robe2:'#dccfb8',hat:crown+'<path d="M120 32 129 43 120 54 111 43Z" fill="#174a93"/>',
+  beard:'M72 92Q66 164 120 184Q174 164 168 92Q160 126 142 122Q120 114 98 122Q80 126 72 92Z',b2:'M168 92Q174 164 120 184V117Q132 118 142 122Q160 126 168 92Z'},
+ baltasar:{skin:'#80492a',shade:'#66371d',hair:'#22130f',hair2:'#140a08',robe:'#e5722b',robe2:'#bf5518',
+  hat:`<path d="M66 68Q52 14 120 10Q188 14 174 68Q120 46 66 68Z" fill="#fff6e3"/><path d="M120 10Q188 14 174 68Q148 57 120 56Z" fill="#dccfb8"/><path d="M68 48Q110 22 158 18M76 60Q130 32 178 42" stroke="#c9b795" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M120 34Q104 2 124-26Q142 0 120 34Z" fill="#2ba6a0"/><circle cx="120" cy="38" r="11" fill="#ffc93c"/><circle cx="120" cy="38" r="5" fill="#c23a45"/>`,
+  beard:'M73 104Q74 152 120 160Q166 152 167 104Q160 130 142 125Q120 118 98 125Q80 130 73 104Z',b2:'M167 104Q166 152 120 160V121Q132 121 142 125Q160 130 167 104Z'}};
+for(const el of document.querySelectorAll('.king')){
+ const k=K[el.dataset.k];
+ el.innerHTML=`<svg viewBox="0 -14 240 240" style="display:block;overflow:visible" aria-hidden="true">
+ <path d="M4 227Q6 160 78 148H162Q234 160 236 227Z" fill="${k.robe}"/><path d="M130 148H162Q234 160 236 227H130Z" fill="${k.robe2}"/>
+ <path d="M52 156Q120 212 188 156L200 176Q120 246 40 176Z" fill="#fffaf0"/><g fill="#2a1410"><ellipse cx="62" cy="177" rx="3" ry="5"/><ellipse cx="88" cy="196" rx="3" ry="5"/><ellipse cx="152" cy="196" rx="3" ry="5"/><ellipse cx="178" cy="177" rx="3" ry="5"/></g>
+ <g class="head"><ellipse cx="72" cy="100" rx="9" ry="12" fill="${k.shade}"/><ellipse cx="168" cy="100" rx="9" ry="12" fill="${k.shade}"/>
+ <path d="M72 60H168V106Q166 156 120 158Q74 156 72 106Z" fill="${k.skin}"/><path d="M136 60H168V106Q166 150 136 156Z" fill="${k.shade}" opacity=".6"/>
+ <path d="${k.beard}" fill="${k.hair}"/><path d="${k.b2}" fill="${k.hair2}"/>
+ <path d="M106 138Q120 150 134 138Q120 142 106 138Z" fill="#7d1f28" stroke="#7d1f28" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M120 122Q104 112 88 130Q104 136 120 127Q136 136 152 130Q136 112 120 122Z" fill="${k.hair}"/>
+ <path d="M114 96Q110 114 120 115Q130 114 126 96Z" fill="${k.shade}"/>
+ <g class="eye"><ellipse cx="98" cy="94" rx="9" ry="10" fill="#fff"/><circle cx="99" cy="96" r="5" fill="#2a1410"/></g><g class="eye"><ellipse cx="142" cy="94" rx="9" ry="10" fill="#fff"/><circle cx="141" cy="96" r="5" fill="#2a1410"/></g>
+ <path class="brow bl" d="M85 79Q97 70 110 78" stroke="${k.hair}" stroke-width="7" fill="none" stroke-linecap="round"/><path class="brow br" d="M130 78Q143 70 155 79" stroke="${k.hair}" stroke-width="7" fill="none" stroke-linecap="round"/>
+ ${k.hat}</g></svg>`;
+}
+
+/* ---------- Pantallas ---------- */
+const KEY='reyes-v1';let st={step:'intro',locks:[]};
+try{st=Object.assign(st,JSON.parse(sessionStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+function show(step){
+ st.step=step;save();document.body.dataset.step=step;
+ for(const s of document.querySelectorAll('section'))s.classList.toggle('on',s.id===step);
+ scrollTo(0,0);
+}
+function say(id,text,mood){
+ const s=$(id),b=s.querySelector('.say'),k=s.querySelector('.king');
+ b.firstElementChild.textContent=text;
+ b.classList.remove('pop');k.classList.remove('no','si');void b.offsetWidth;
+ b.classList.add('pop');k.classList.add(mood);
+}
+$('go').onclick=()=>show('melchor');
+
+/* Melchor: el botón que huye */
+let tries=0,last=0;
+const SPOTS=[[74,16],[22,84],[50,12],[24,30]];
+function flee(){
+ const now=Date.now();if(tries>=HUYE.length||now-last<380)return;last=now;
+ const y=$('yes');say('melchor',HUYE[tries],tries===HUYE.length-1?'si':'no');
+ if(tries<SPOTS.length){
+  y.classList.add('run');y.style.left=SPOTS[tries][0]+'%';y.style.top=SPOTS[tries][1]+'%';
+  const n=$('nope').style;n.left='75%';n.top='84%';
+  setTimeout(()=>{if(tries<HUYE.length)y.classList.remove('run')},900);
+ }else{
+  y.classList.remove('run');y.classList.add('tired');$('nope').hidden=true;
+  setTimeout(()=>{$('arena').hidden=true;$('m-next').hidden=false},1100);
+ }
+ tries++;
+}
+$('yes').addEventListener('pointerdown',e=>{e.preventDefault();flee()});
+$('yes').addEventListener('click',e=>{if(e.detail===0)flee()});
+$('nope').onclick=()=>{if(tries<HUYE.length)say('melchor',DICE_NO,'no')};
+$('m-next').onclick=()=>show('gaspar');
+
+/* Gaspar: la respuesta escondida */
+let miss=0;
+for(const b of $('opts').querySelectorAll('[data-r]'))b.onclick=()=>{
+ b.disabled=true;say('gaspar',b.dataset.r,'no');
+ if(++miss===2)setTimeout(()=>{const a=$('all');a.hidden=false;scrollTo({top:document.body.scrollHeight,behavior:calm?'auto':'smooth'})},1300);
+};
+$('all').onclick=()=>{say('gaspar','¡Todas! Ya era hora, Paloma. Puedes pasar.','si');$('opts').hidden=true;$('g-next').hidden=false};
+$('g-next').onclick=()=>show('baltasar');
+
+/* Baltasar: los tres candados */
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');
+let bad=0;
+function locks(){
+ $('locks').innerHTML=CANDADOS.map((w,i)=>{const ok=st.locks.includes(i);return `<li class="${ok?'ok':''}"><svg viewBox="0 0 28 32" aria-hidden="true"><path class="sh" d="M7 15V10a7 7 0 0 1 14 0v5" fill="none" stroke="#fff6e3" stroke-width="4"/><rect x="2" y="14" width="24" height="17" rx="4" fill="#ffc93c"/><circle cx="14" cy="22" r="3" fill="#2a1410"/></svg>${ok?w:'Cerrado'}</li>`}).join('');
+}
+async function finish(){
+ $('word').blur();$('f').hidden=$('hint').hidden=true;
+ say('baltasar','¡Los tres! El cofre es tuyo, Paloma.','si');
+ await wait(500);$('chest').classList.add('open');confetti();
+ $('chest').scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});
+ await wait(2100);show('final');confetti();
+}
+$('f').onsubmit=e=>{
+ e.preventDefault();const w=norm($('word').value);if(!w||st.locks.length===3)return;
+ $('word').value='';const i=CANDADOS.findIndex(c=>norm(c)===w);
+ if(i<0){
+  bad++;say('baltasar',w==='ari'?'Ese es su nombre de verdad. Baltasar quiere los motes.':CASI.includes(w)?'Ese mote también es suyo, pero no abre ningún candado.':FALLOS[(bad-1)%FALLOS.length],'no');
+  if(bad>=2)$('hint').hidden=false;
+ }else if(st.locks.includes(i))say('baltasar','Ese candado ya está abierto. Busca otro.','no');
+ else{
+  st.locks.push(i);save();locks();const q=3-st.locks.length;
+  if(q)say('baltasar',q===2?'Correcto. Un candado menos, quedan dos.':'Correcto. Solo queda uno.','si');else finish();
+ }
+};
+$('hint').onclick=()=>{const i=CANDADOS.findIndex((_,n)=>!st.locks.includes(n));if(i>=0)say('baltasar',PISTAS[i],'si')};
+
+/* Confeti */
+let parts=[],raf=0;
+function confetti(){
+ if(calm)return;const c=$('conf'),x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,col=['#c23a45','#2b6fc0','#77398a','#fff6e3','#2ba6a0','#e5722b'];
+ for(let i=0;i<130;i++)parts.push({x:W/2,y:H*.55,vx:(Math.random()-.5)*W/34,vy:-Math.random()*H/42-4,s:6+Math.random()*8,r:Math.random()*6,c:col[i%6]});
+ cancelAnimationFrame(raf);
+ (function step(){
+  x.clearRect(0,0,c.width,c.height);parts=parts.filter(p=>p.y<H+20);
+  for(const p of parts){p.vy+=.3;p.vx*=.985;if(p.vy>5)p.vy=5;p.x+=p.vx;p.y+=p.vy;p.r+=.12;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66*Math.abs(Math.cos(p.r))+1);x.restore()}
+  if(parts.length)raf=requestAnimationFrame(step);
+ })();
+}
+$('again').onclick=()=>{try{sessionStorage.removeItem(KEY)}catch(e){}location.reload()};
+locks();if(st.locks.length===3&&st.step==='baltasar')st.step='final';show(st.step);
+}
+</script>
+</body>
+</html>
